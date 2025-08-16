@@ -1,0 +1,46 @@
+/* Basic modern card UI */
+*{box-sizing:border-box}
+:root{
+  --bg:#0f1115;
+  --card:#171a20;
+  --text:#e8eaed;
+  --muted:#9aa0a6;
+  --border:#2a2f3a;
+  --accent:#8ab4f8;
+}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu}
+.app-header{padding:28px 16px 8px; text-align:center;}
+.subtitle{color:var(--muted); margin-top:4px}
+.container{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0}
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-weight:600}
+input,select,textarea{background:#11141a;border:1px solid var(--border);color:var(--text);padding:10px;border-radius:10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2f6feb;box-shadow:0 0 0 3px #2f6feb22}
+.pillbox{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.pillbox label{background:#11141a;border:1px solid var(--border);border-radius:999px;padding:8px 12px;flex-direction:row;gap:8px;align-items:center;color:#cbd5e1}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.value-box{background:#11141a;border:1px dashed var(--border);border-radius:12px;padding:16px;text-align:center}
+.value{font-size:28px;font-weight:800;margin-top:6px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin:16px 0}
+button{border:1px solid var(--border);background:#11141a;color:var(--text);padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+button.primary{background:var(--accent);border-color:#6da4f7;color:#0b1220}
+button.ghost{background:transparent}
+button:hover{transform:translateY(-1px)}
+.app-footer{padding:24px;text-align:center;color:var(--muted)}
+.hint{color:var(--muted);font-size:12px;margin-top:6px}
+
+@media print{
+  body{background:#fff;color:#000}
+  .app-header, .container, .app-footer{display:none}
+  .print-area{display:block}
+}
+.print-area{display:none;padding:24px}
+.print-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #ddd;margin-bottom:16px}
+.print-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.print-section{margin:14px 0}
+.print-values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.print-values .box{border:1px solid #ddd;border-radius:8px;padding:10px;text-align:center}
+small.muted{color:#666}

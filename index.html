@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Used Car Appraisal – OpenSource Autos</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Used Car Appraisal</h1>
+    <p class="subtitle">Quick appraisal + common issues + printable PDF report</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Vehicle Basics</h2>
+      <div class="grid">
+        <label>
+          VIN
+          <input id="vin" placeholder="e.g., 1HGCM82633A004352" maxlength="17"/>
+        </label>
+        <label>
+          Year
+          <input id="year" type="number" min="1980" max="2035" placeholder="2016"/>
+        </label>
+        <label>
+          Make
+          <input id="make" placeholder="Ford, Toyota, etc."/>
+        </label>
+        <label>
+          Model
+          <input id="model" placeholder="F-150, Camry, etc."/>
+        </label>
+        <label>
+          Trim
+          <input id="trim" placeholder="XLT, LTZ, SE…"/>
+        </label>
+        <label>
+          Mileage
+          <input id="mileage" type="number" min="0" step="1000" placeholder="114000"/>
+        </label>
+        <label>
+          Transmission
+          <select id="trans">
+            <option value="">Select…</option>
+            <option>Automatic</option>
+            <option>Manual</option>
+            <option>CVT</option>
+          </select>
+        </label>
+        <label>
+          Drivetrain
+          <select id="drivetrain">
+            <option value="">Select…</option>
+            <option>FWD</option>
+            <option>RWD</option>
+            <option>AWD</option>
+            <option>4WD</option>
+          </select>
+        </label>
+        <label class="full">
+          Notes
+          <textarea id="notes" rows="2" placeholder="Overall condition, mods, extra keys, etc."></textarea>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Carfax & Photos</h2>
+      <div class="grid">
+        <label class="full">
+          Carfax PDF (optional)
+          <input id="carfax" type="file" accept="application/pdf"/>
+        </label>
+        <label class="full">
+          Photos (optional)
+          <input id="photos" type="file" accept="image/*" multiple/>
+        </label>
+      </div>
+      <p class="hint">Tip: Files are not uploaded. They stay local in your browser.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Common Issues</h2>
+        <button id="suggestIssues" class="ghost">Suggest by Make/Model</button>
+      </div>
+      <div class="common-issues">
+        <div class="pillbox">
+          <label><input type="checkbox" class="ci" value="Check engine light (scan codes)"/> Check engine light</label>
+          <label><input type="checkbox" class="ci" value="Oil leaks"/> Oil leaks</label>
+          <label><input type="checkbox" class="ci" value="Suspension clunks / ball joints"/> Suspension clunks</label>
+          <label><input type="checkbox" class="ci" value="Brake pulsation / rotors"/> Brake pulsation</label>
+          <label><input type="checkbox" class="ci" value="Windshield cracked/chipped"/> Windshield</label>
+          <label><input type="checkbox" class="ci" value="Tires worn / mismatched"/> Tires worn</label>
+          <label><input type="checkbox" class="ci" value="Battery weak / charging issues"/> Battery weak</label>
+          <label><input type="checkbox" class="ci" value="AC weak / blend door issues"/> AC weak</label>
+        </div>
+        <label class="full">
+          Other Issues
+          <textarea id="otherIssues" rows="3" placeholder="Add anything else: dents, smoke smell, rust, 4x4 inop, etc."></textarea>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Condition & Costs</h2>
+      <div class="grid">
+        <label>
+          Condition
+          <select id="condition">
+            <option>Excellent</option>
+            <option selected>Good</option>
+            <option>Fair</option>
+            <option>Poor</option>
+          </select>
+        </label>
+        <label>
+          Recon Budget ($)
+          <input id="recon" type="number" min="0" step="50" placeholder="1000"/>
+        </label>
+        <label>
+          Transport/Other ($)
+          <input id="otherCosts" type="number" min="0" step="25" placeholder="0"/>
+        </label>
+        <label>
+          Target Profit ($)
+          <input id="profit" type="number" min="0" step="50" placeholder="1500"/>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Estimated Values</h2>
+        <button id="calcBtn" class="primary">Calculate</button>
+      </div>
+      <div class="values">
+        <div class="value-box">
+          <div class="label">Wholesale Offer</div>
+          <div id="wholesale" class="value">$—</div>
+        </div>
+        <div class="value-box">
+          <div class="label">Retail Asking</div>
+          <div id="retail" class="value">$—</div>
+        </div>
+        <div class="value-box">
+          <div class="label">Expected Front-End Gross</div>
+          <div id="gross" class="value">$—</div>
+        </div>
+      </div>
+      <p class="hint">Ballpark numbers using mileage, year, condition, and your cost targets. Tweak inputs and recalc.</p>
+    </section>
+
+    <section class="actions">
+      <button id="saveLocal" class="ghost">Save Appraisal (Browser)</button>
+      <button id="loadLocal" class="ghost">Load Last</button>
+      <button id="clearForm" class="ghost">Clear</button>
+      <button id="printPdf" class="primary">Export PDF</button>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>© OpenSource Autos — Internal appraisal tool</small>
+  </footer>
+
+  <section id="printArea" class="print-area"></section>
+
+  <script src="issues-db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
